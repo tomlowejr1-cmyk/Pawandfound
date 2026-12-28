@@ -152,17 +152,16 @@ function Home() {
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
           <div className="max-w-2xl">
             <span className="inline-flex items-center rounded-full bg-white/30 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-sm">
-              🐾 Digital-only store — instant downloads
+              ✨ New Year, New Routine — instant downloads
             </span>
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Everything your
-              <span className="text-white/80"> pet </span>
-              needs, all in one place
+              New year, new routine
+              <span className="text-white/80"> for your pet </span>
             </h1>
             <p className="mt-4 max-w-lg text-lg text-white/80">
-              Pet guides, planners, printables and coloring books you can download the second you
-              check out. Every product in the shop is a download — nothing ships, so there is
-              nothing to wait for.
+              Start the year with the Ultimate Pet Care Planner, the Puppy Training Checklist, the
+              Pet First Aid Guide and the Vet Visit Prep Kit. Every product in the shop is a
+              download — nothing ships, so there is nothing to wait for.
             </p>
             {/* Curated badge */}
             <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white/15 backdrop-blur-sm px-5 py-3 text-white border border-white/20">
@@ -184,34 +183,13 @@ function Home() {
         </div>
       </section>
 
-      {/* Christmas seasonal strip */}
+      {/* New Year, New Routine seasonal strip */}
       <section className="border-b border-[#F4E3CD] bg-gradient-to-r from-[#FFF3E2] via-[#FFF8F0] to-[#FFF3E2]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 text-center sm:px-6 lg:px-8">
-          <span className="text-xl">🎄</span>
+          <span className="text-xl">✨</span>
           <p className="text-sm font-medium text-[#2D2D2D]">
-            Holiday gifting is here — instant-download gift guides, planners &amp; printables from
-            $3.99. See the{" "}
-            <a href="/gifts" className="font-bold text-[#FF7F5C] underline-offset-4 hover:underline">
-              Christmas Gift Guide
-            </a>
-            .
-          </p>
-          <a
-            href="/gifts"
-            className="rounded-full bg-[#FF7F5C] px-4 py-1.5 text-xs font-bold text-white transition-transform hover:scale-105"
-          >
-            Shop Gifts
-          </a>
-        </div>
-      </section>
-
-      {/* Thanksgiving seasonal strip */}
-      <section className="border-b border-[#F4E3CD] bg-gradient-to-r from-[#FFF3E2] via-[#FFF8F0] to-[#FFF3E2]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 text-center sm:px-6 lg:px-8">
-          <span className="text-xl">🦃</span>
-          <p className="text-sm font-medium text-[#2D2D2D]">
-            Thanksgiving is coming — instant-download pet guides and printables, ready the moment
-            you buy. See the{" "}
+            New year, new routine — start with the Ultimate Pet Care Planner, Puppy Training
+            Checklist, Pet First Aid Guide and Vet Visit Prep Kit, from $4.99. See the{" "}
             <a href="/downloads" className="font-bold text-[#FF7F5C] underline-offset-4 hover:underline">
               Digital Downloads
             </a>

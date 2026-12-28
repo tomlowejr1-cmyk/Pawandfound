@@ -4,11 +4,12 @@ import { bundles, digitalProducts, isAvailable, isBundleAvailable } from "~/lib/
 const SITE_URL = "https://www.pawandfound.store";
 
 /**
- * /gifts is the Christmas gift guide and the destination for every December
- * social caption and Pinterest pin. Paw & Found is a digital-only store, so
- * every pick below is an instant download pulled straight from the live
- * catalogue (`~/lib/digital-catalog`) — prices come from the same objects that
- * power /downloads, so they can never drift from Stripe.
+ * /gifts is the digital gift guide, framed for the "new year, new routine"
+ * season — the planner, puppy checklist, first aid guide and vet prep kit lead.
+ * Paw & Found is a digital-only store, so every pick below is an instant
+ * download pulled straight from the live catalogue (`~/lib/digital-catalog`) —
+ * prices come from the same objects that power /downloads, so they can never
+ * drift from Stripe.
  */
 
 const GIFT_GROUPS = [
@@ -73,12 +74,12 @@ const GIFT_BLURBS: Record<string, string> = {
   "colorful-wishes-valentine-coloring-book": "A Valentine's coloring book that doubles as a birthday-card book.",
 };
 
-const SAFETY_POST = {
-  slug: "christmas-pet-safety",
-  image: "/images/blog-christmas-pet.jpg",
-  title: "Christmas Pet Safety: Tinsel, Trees, and Holiday Hazards",
+const HEALTH_POST = {
+  slug: "signs-your-pet-needs-a-vet",
+  image: "/images/blog-signs-your-pet-needs-a-vet.jpg",
+  title: "10 Signs Your Pet Needs a Vet (Even When Everything Seems Fine)",
   excerpt:
-    "Tinsel, poinsettias, tree water, and batteries — Christmas is full of hidden dangers for dogs and cats. Here's how to decorate safely.",
+    "Pets are experts at hiding illness — it's a survival instinct. Here are 10 subtle warning signs that warrant a vet visit, plus what to do while you wait.",
 };
 
 interface GiftsSearch {
@@ -173,12 +174,12 @@ export const Route = createFileRoute("/gifts")({
       ? `${SITE_URL}/gifts?category=${encodeURIComponent(category)}`
       : `${SITE_URL}/gifts`;
     const metaTitle = groupName
-      ? `Digital Gifts — ${groupName} | Paw & Found 🎁`
-      : "Christmas Gift Guide — Instant Digital Gifts | Paw & Found 🎁";
+      ? `Digital Gifts — ${groupName} | Paw & Found 🐾`
+      : "New Year, New Routine — Instant Digital Pet Guides & Printables | Paw & Found 🐾";
     const readyNow = match.loaderData?.availableCount ?? 0;
     const metaDesc = groupName
-      ? `Instant-download pet gifts for Christmas in the ${groupName} category — every pick on sale is a digital download from Paw & Found.`
-      : `Paw & Found's Christmas gift guide — ${readyNow} instant-download pet gifts ready now, from $3.99 starter guides to bundles for new puppy and cat parents. Nothing to ship, nothing to wrap.`;
+      ? `Instant-download pet guides and printables in the ${groupName} category — every pick on sale is a digital download from Paw & Found.`
+      : `New year, new routine — ${readyNow} instant-download pet guides and printables ready now, from $3.99 starter guides to bundles for new puppy and cat parents. Nothing to ship, nothing to wait for.`;
     return {
       meta: [
         { title: metaTitle },
@@ -187,7 +188,7 @@ export const Route = createFileRoute("/gifts")({
         {
           property: "og:description",
           content:
-            "Instant-download pet gifts for Christmas — guides, planners, printables and bundles for dogs, cats and the people who love them.",
+            "New year, new routine for your pet — instant-download guides, planners, printables and bundles for dogs, cats and the people who love them.",
         },
         { property: "og:image", content: `${SITE_URL}/images/pet-care-planner-preview.png` },
         { property: "og:url", content: canonical },
@@ -196,7 +197,7 @@ export const Route = createFileRoute("/gifts")({
         { name: "twitter:title", content: metaTitle },
         {
           name: "twitter:description",
-          content: "Instant-download pet gifts for Christmas — nothing to ship, nothing to wrap.",
+          content: "New year, new routine — instant-download pet guides and planners, nothing to ship.",
         },
         { name: "twitter:image", content: `${SITE_URL}/images/pet-care-planner-preview.png` },
       ],
@@ -218,16 +219,17 @@ function GiftsPage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 py-14 text-center sm:px-6 lg:flex-row lg:px-8 lg:text-left">
           <div className="flex-1">
             <span className="inline-flex items-center rounded-full bg-[#FF7F5C]/15 px-3 py-1 text-sm font-semibold text-[#FF7F5C]">
-              🎁 Digital gifts for pets &amp; pet parents
+              ✨ New Year, New Routine — instant downloads for pets &amp; pet parents
             </span>
             <h1 className="font-heading mt-4 text-4xl font-bold text-[#2D2D2D] sm:text-5xl">
-              The Christmas <span className="text-[#FF7F5C]">Gift Guide</span>
+              New Year, <span className="text-[#FF7F5C]">New Routine</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[#6B7280] lg:mx-0">
-              Every gift on sale here is an instant download — a guide, a planner, a printable or a
-              bundle that lands in their inbox minutes after checkout. Nothing to ship, nothing to
-              wrap, nothing to wait for. A few picks are marked “not available yet” while we finish
-              their files; those aren't on sale.
+              Start the year with the Ultimate Pet Care Planner, the Puppy Training Checklist, the
+              Pet First Aid Guide and the Vet Visit Prep Kit — every pick on sale here is an instant
+              download that lands in your inbox minutes after checkout. Nothing to ship, nothing to
+              wait for. A few picks are marked “not available yet” while we finish their files;
+              those aren't on sale.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
               <a href="#picks" className="btn-primary">
@@ -268,7 +270,7 @@ function GiftsPage() {
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="font-heading text-3xl font-bold text-[#2D2D2D]">
-              🎄 {groupName ? `${groupName} Gift Picks` : "Gift Picks"}
+              ✨ {groupName ? `${groupName} Gift Picks` : "Gift Picks"}
             </h2>
             <p className="mt-2 text-[#6B7280]">
               {picks.filter((p) => p.available).length} of {picks.length} picks ready to download now
@@ -374,8 +376,8 @@ function GiftsPage() {
       <section id="how-it-works" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <h2 className="font-heading text-3xl font-bold text-[#2D2D2D]">📬 How Digital Gifts Work</h2>
         <p className="mt-2 max-w-2xl text-[#6B7280]">
-          Every item here is a file, not a parcel — which makes it the easiest gift you'll send
-          this year.
+          Every item here is a file, not a parcel — which makes it the easiest gift you'll send,
+          any time of year.
         </p>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           <a href="/downloads" className="card group flex flex-col p-6">
@@ -410,30 +412,31 @@ function GiftsPage() {
       {/* Safety guide */}
       <section id="safety" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <h2 className="font-heading text-3xl font-bold text-[#2D2D2D]">
-          🛡️ Before You Wrap: Christmas Pet Safety
+          🛡️ Start the Year with a Vet Check
         </h2>
         <p className="mt-2 max-w-2xl text-[#6B7280]">
-          The gifts are the fun part — the hazards are the part nobody warns you about.
+          A new routine starts with knowing what's normal — here's how to spot the signs that
+          something isn't.
         </p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <a
-            href={`/blog?post=${SAFETY_POST.slug}`}
+            href={`/blog?post=${HEALTH_POST.slug}`}
             className="card group flex flex-col overflow-hidden"
           >
             <div className="aspect-[16/10] overflow-hidden bg-[#FFF8F0]">
               <img
-                src={SAFETY_POST.image}
-                alt={SAFETY_POST.title}
+                src={HEALTH_POST.image}
+                alt={HEALTH_POST.title}
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
               />
             </div>
             <div className="flex flex-1 flex-col p-4">
               <h3 className="font-heading font-semibold text-[#2D2D2D] group-hover:text-[#FF7F5C]">
-                {SAFETY_POST.title}
+                {HEALTH_POST.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#6B7280] line-clamp-3">
-                {SAFETY_POST.excerpt}
+                {HEALTH_POST.excerpt}
               </p>
               <span className="mt-auto pt-3 text-sm font-semibold text-[#2A9D8F] group-hover:text-[#FF7F5C]">
                 Read the guide →
