@@ -51,7 +51,8 @@ function DownloadsPage() {
           {bundles.map((bundle) => (
             <div
               key={bundle.id}
-              className="relative overflow-hidden rounded-xl bg-white shadow-md border-2 border-transparent"
+              id={bundle.accessSlug}
+              className="relative overflow-hidden rounded-xl bg-white shadow-md border-2 border-transparent scroll-mt-24"
               style={{
                 borderImageSource: "linear-gradient(135deg, #FF7F5C, #F4A261, #2A9D8F)",
                 borderImageSlice: 1,
